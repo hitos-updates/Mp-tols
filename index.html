@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Тулка Івент-Менеджера</title>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        button, .tap-card {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+    </style>
+<meta name="theme-color" content="#020617">
+<style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-emerald-950: oklch(26.2% 0.051 172.552);
+    --color-sky-200: oklch(90.1% 0.058 230.902);
+    --color-sky-300: oklch(82.8% 0.111 230.318);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
+    --color-sky-500: oklch(68.5% 0.169 237.323);
+    --color-sky-600: oklch(58.8% 0.158 241.966);
+    --color-indigo-300: oklch(78.5% 0.115 274.713);
+    --color-indigo-400: oklch(67.3% 0.182 276.935);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-indigo-600: oklch(51.1% 0.262 276.966);
+    --color-violet-300: oklch(81.1% 0.111 293.571);
+    --color-violet-500: oklch(60.6% 0.25 292.717);
+    --color-violet-600: oklch(54.1% 0.281 293.009);
+    --color-violet-900: oklch(38% 0.189 293.745);
+    --color-violet-950: oklch(28.3% 0.141 291.089);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-xl: 36rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-\[92vw\] {
+    max-width: 92vw;
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-2 {
+    --tw-translate-y: calc(var(--spacing) * -2);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-y-0 {
+    --tw-translate-y: 0px;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-amber-500\/35 {
+    border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 35%, transparent);
+    }
+  }
+  .border-emerald-400\/30 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 30%, transparent);
+    }
+  }
+  .border-emerald-500\/40 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
+    }
+  }
+  .border-emerald-500\/45 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 45%, transparent);
+    }
+  }
+  .border-indigo-400 {
+    border-color: var(--color-indigo-400);
+  }
+  .border-indigo-500\/40 {
+    border-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-500) 40%, transparent);
+    }
+  }
+  .border-indigo-500\/60 {
+    border-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-500) 60%, transparent);
+    }
+  }
+  .border-sky-400\/30 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 30%, transparent);
+    }
+  }
+  .border-sky-500\/30 {
+    border-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-500) 30%, transparent);
+    }
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .border-slate-700\/80 {
+    border-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-700) 80%, transparent);
+    }
+  }
+  .border-slate-800 {
+    border-color: var(--color-slate-800);
+  }
+  .border-violet-500\/45 {
+    border-color: color-mix(in srgb, oklch(60.6% 0.25 292.717) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-violet-500) 45%, transparent);
+    }
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+  .bg-emerald-500\/20 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 20%, transparent);
+    }
+  }
+  .bg-emerald-600 {
+    background-color: var(--color-emerald-600);
+  }
+  .bg-emerald-600\/25 {
+    background-color: color-mix(in srgb, oklch(59.6% 0.145 163.225) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-600) 25%, transparent);
+    }
+  }
+  .bg-emerald-600\/30 {
+    background-color: color-mix(in srgb, oklch(59.6% 0.145 163.225) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-600) 30%, transparent);
+    }
+  }
+  .bg-emerald-950\/35 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 35%, transparent);
+    }
+  }
+  .bg-emerald-950\/50 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 50%, transparent);
+    }
+  }
+  .bg-indigo-600 {
+    background-color: var(--color-indigo-600);
+  }
+  .bg-indigo-600\/25 {
+    background-color: color-mix(in srgb, oklch(51.1% 0.262 276.966) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-600) 25%, transparent);
+    }
+  }
+  .bg-sky-600 {
+    background-color: var(--color-sky-600);
+  }
+  .bg-slate-700\/70 {
+    background-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-700) 70%, transparent);
+    }
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-slate-800\/95 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-800) 95%, transparent);
+    }
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-slate-900\/95 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 95%, transparent);
+    }
+  }
+  .bg-slate-950 {
+    background-color: var(--color-slate-950);
+  }
+  .bg-slate-950\/70 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 70%, transparent);
+    }
+  }
+  .bg-transparent {
+    background-color: transparent;
+  }
+  .bg-violet-600 {
+    background-color: var(--color-violet-600);
+  }
+  .bg-violet-950\/30 {
+    background-color: color-mix(in srgb, oklch(28.3% 0.141 291.089) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-violet-950) 30%, transparent);
+    }
+  }
+  .p-0\.5 {
+    padding: calc(var(--spacing) * 0.5);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .pt-0\.5 {
+    padding-top: calc(var(--spacing) * 0.5);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pr-0\.5 {
+    padding-right: calc(var(--spacing) * 0.5);
+  }
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .break-all {
+    word-break: break-all;
+  }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
+  .text-amber-100 {
+    color: var(--color-amber-100);
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-amber-400 {
+    color: var(--color-amber-400);
+  }
+  .text-emerald-200 {
+    color: var(--color-emerald-200);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+  .text-indigo-300 {
+    color: var(--color-indigo-300);
+  }
+  .text-indigo-400 {
+    color: var(--color-indigo-400);
+  }
+  .text-sky-200 {
+    color: var(--color-sky-200);
+  }
+  .text-sky-300 {
+    color: var(--color-sky-300);
+  }
+  .text-sky-400 {
+    color: var(--color-sky-400);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+  .text-violet-300 {
+    color: var(--color-violet-300);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .opacity-100 {
+    opacity: 100%;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-emerald-950\/70 {
+    --tw-shadow-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-950) 70%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .select-all {
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .focus\:border-indigo-400:focus {
+    border-color: var(--color-indigo-400);
+  }
+  .focus\:border-indigo-500:focus {
+    border-color: var(--color-indigo-500);
+  }
+  .focus\:border-sky-500:focus {
+    border-color: var(--color-sky-500);
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .active\:bg-amber-400:active {
+    background-color: var(--color-amber-400);
+  }
+  .active\:bg-emerald-500:active {
+    background-color: var(--color-emerald-500);
+  }
+  .active\:bg-emerald-600:active {
+    background-color: var(--color-emerald-600);
+  }
+  .active\:bg-indigo-500:active {
+    background-color: var(--color-indigo-500);
+  }
+  .active\:bg-indigo-600:active {
+    background-color: var(--color-indigo-600);
+  }
+  .active\:bg-sky-500:active {
+    background-color: var(--color-sky-500);
+  }
+  .active\:bg-slate-600:active {
+    background-color: var(--color-slate-600);
+  }
+  .active\:bg-slate-700:active {
+    background-color: var(--color-slate-700);
+  }
+  .active\:bg-slate-800:active {
+    background-color: var(--color-slate-800);
+  }
+  .active\:bg-slate-800\/80:active {
+    background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-800) 80%, transparent);
+    }
+  }
+  .active\:bg-violet-900\/40:active {
+    background-color: color-mix(in srgb, oklch(38% 0.189 293.745) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-violet-900) 40%, transparent);
+    }
+  }
+  .active\:text-white:active {
+    color: var(--color-white);
+  }
+  @media (width >= 40rem) {
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+
+/* ===== теми ===== */
+html[data-theme=amoled]{--color-slate-950:#000000;--color-slate-900:#0a0a0c;--color-slate-800:#17171c;--color-slate-700:#26262d;--color-slate-600:#3a3a44;--color-slate-400:#9a9aa8;--color-slate-300:#c3c3cf;--color-slate-200:#dcdce4;--color-slate-100:#f1f1f5;--color-indigo-300:#a5b4fc;--color-indigo-400:#818cf8;--color-indigo-500:#6366f1;--color-indigo-600:#4f46e5}
+html[data-theme=ocean]{--color-slate-950:#04141f;--color-slate-900:#082131;--color-slate-800:#0e3349;--color-slate-700:#17475f;--color-slate-600:#25607b;--color-slate-400:#8bb4c7;--color-slate-300:#b3d3e0;--color-slate-200:#d3e8f0;--color-slate-100:#ecf6fa;--color-indigo-300:#67e8f9;--color-indigo-400:#22d3ee;--color-indigo-500:#06b6d4;--color-indigo-600:#0891b2}
+html[data-theme=forest]{--color-slate-950:#07140d;--color-slate-900:#0d2016;--color-slate-800:#153021;--color-slate-700:#1f432f;--color-slate-600:#2e5d43;--color-slate-400:#8fb59f;--color-slate-300:#b5d2c0;--color-slate-200:#d3e6da;--color-slate-100:#edf6f0;--color-indigo-300:#bef264;--color-indigo-400:#a3e635;--color-indigo-500:#84cc16;--color-indigo-600:#65a30d}
+html[data-theme=sunset]{--color-slate-950:#1a0d12;--color-slate-900:#271319;--color-slate-800:#391c25;--color-slate-700:#4f2833;--color-slate-600:#6a3946;--color-slate-400:#c4a0aa;--color-slate-300:#dbbfc7;--color-slate-200:#ecd6db;--color-slate-100:#f8ecef;--color-indigo-300:#fdba74;--color-indigo-400:#fb923c;--color-indigo-500:#f97316;--color-indigo-600:#ea580c}
+html[data-theme=violet]{--color-slate-950:#100a1f;--color-slate-900:#190f2e;--color-slate-800:#25173f;--color-slate-700:#352255;--color-slate-600:#4b3374;--color-slate-400:#a99bc9;--color-slate-300:#c8bde0;--color-slate-200:#e0d9ef;--color-slate-100:#f2eef9;--color-indigo-300:#d8b4fe;--color-indigo-400:#c084fc;--color-indigo-500:#a855f7;--color-indigo-600:#9333ea}
+html[data-theme=light]{--color-slate-950:#eef2f7;--color-slate-900:#ffffff;--color-slate-800:#e3e9f1;--color-slate-700:#cdd6e2;--color-slate-600:#b4c0cf;--color-slate-400:#5b6b80;--color-slate-300:#3f4e63;--color-slate-200:#2a3647;--color-slate-100:#162032;--color-indigo-300:#4338ca;--color-indigo-400:#4f46e5;--color-indigo-500:#6366f1;--color-indigo-600:#4f46e5}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light] .text-white{color:#0f172a}
+html[data-theme=light] .bg-indigo-600 .text-white,html[data-theme=light] .bg-emerald-600 .text-white,html[data-theme=light] .bg-indigo-600.text-white{color:#fff}
+html[data-theme=light] .text-amber-400{color:#b45309}html[data-theme=light] .text-emerald-400{color:#047857}
+html[data-theme=light] .text-amber-300{color:#a16207}html[data-theme=light] .text-sky-300{color:#0369a1}
+html[data-theme=light] .bg-amber-500{color:#1c1917}
+html[data-theme=light] .text-amber-100{color:#78350f}html[data-theme=light] .text-emerald-200,html[data-theme=light] .text-emerald-300{color:#065f46}
+html[data-theme=light] .text-sky-200,html[data-theme=light] .text-sky-400{color:#075985}
+html[data-theme=light] .text-indigo-400{color:#4338ca}
+html{-webkit-text-size-adjust:100%}
+body{transition:background-color .25s,color .25s}
+#st-fab{position:fixed;right:12px;bottom:14px;z-index:45;width:48px;height:48px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--color-indigo-600);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#st-fab:active{transform:scale(.94)}
+#st-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#st-back.open{display:flex}
+#st-sheet{width:100%;max-width:36rem;max-height:88vh;overflow-y:auto;background:var(--color-slate-900);color:var(--color-slate-100);border:1px solid var(--color-slate-700);border-radius:22px 22px 0 0;padding:16px 16px 28px;animation:stup .22s ease-out}
+@keyframes stup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#st-sheet h3{font-weight:800;font-size:1.05rem}
+.st-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--color-indigo-400);margin:16px 0 8px}
+.st-themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st-th{border:2px solid var(--color-slate-700);border-radius:14px;padding:8px 4px 6px;text-align:center;font-size:11px;font-weight:700;background:var(--color-slate-950);color:var(--color-slate-300)}
+.st-th i{display:block;height:26px;border-radius:8px;margin-bottom:5px}
+.st-th.on{border-color:var(--color-indigo-400);color:var(--color-slate-100)}
+.st-fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st-fn{border:2px solid var(--color-slate-700);border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;background:var(--color-slate-950);color:var(--color-slate-100)}
+.st-fn.on{border-color:var(--color-indigo-400)}
+.st-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--color-slate-700);border-radius:12px;background:var(--color-slate-950);margin-bottom:8px;font-size:13px;font-weight:600}
+.st-row small{display:block;font-weight:400;color:var(--color-slate-400);font-size:11px}
+.st-sw{width:46px;height:26px;border-radius:9999px;background:var(--color-slate-700);position:relative;flex:none;border:0}
+.st-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.st-sw.on{background:var(--color-indigo-500)}.st-sw.on::after{left:23px}
+#st-size{width:100%;accent-color:var(--color-indigo-500)}
+.st-btn{width:100%;padding:12px;border-radius:12px;font-weight:700;font-size:13px;background:var(--color-slate-800);color:var(--color-slate-200);border:1px solid var(--color-slate-700)}
+.st-top{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen pb-14 select-none">
+
+    <!-- Спливаюче повідомлення про копіювання -->
+    <div id="toast" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 transform -translate-y-2 max-w-[92vw]">
+        <div class="bg-emerald-600 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg shadow-emerald-950/70 flex items-center gap-2 border border-emerald-400/30 truncate">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-text" class="truncate">Скопійовано!</span>
+        </div>
+    </div>
+
+    <!-- Верхня панель: назва та лічильник денної норми (4 або X2 = 8) -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3 py-2.5">
+        <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">
+                    ІМ
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm font-bold leading-tight text-white truncate">Тулка Івент-Менеджера</h1>
+                    <p class="text-[11px] text-slate-400 leading-tight truncate">Verba Online • Android</p>
+                </div>
+            </div>
+
+            <!-- Лічильник норми з перемикачем X2 -->
+            <div class="flex items-center gap-1.5 bg-slate-800/95 border border-slate-700/80 px-2 py-1 rounded-xl shrink-0">
+                <div class="text-right pr-0.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold flex items-center justify-end gap-1">
+                        <span>Норма</span>
+                        <span id="x2-tag" class="hidden text-amber-400 font-extrabold">X2</span>
+                    </div>
+                    <div id="norm-counter" class="text-xs font-extrabold text-amber-400">0 / 4</div>
+                </div>
+                <button type="button" onclick="changeNorm(1)" class="w-9 h-9 rounded-lg bg-emerald-600/25 text-emerald-400 border border-emerald-500/40 active:bg-emerald-600 active:text-white font-bold text-base flex items-center justify-center" title="+1 МП">+</button>
+                <button type="button" onclick="changeNorm(-1)" class="w-9 h-9 rounded-lg bg-slate-700/70 text-slate-300 active:bg-slate-600 font-bold text-base flex items-center justify-center" title="-1 МП">−</button>
+                <button type="button" id="x2-toggle-btn" onclick="toggleX2Mode()" class="h-9 px-2.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-700 font-extrabold text-xs" title="Режим X2 (8 МП)">X2</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto px-3 pt-3 space-y-3">
+
+        <!-- 1. Основні параметри -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div>
+                    <label for="adminNick" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Нік</label>
+                    <input type="text" id="adminNick" value="Cain_Clain" oninput="onParamsChanged()"
+                        class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-semibold text-white">
+                </div>
+                <div>
+                    <label for="prizeAmount" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Приз (грн)</label>
+                    <input type="number" id="prizeAmount" value="50000" step="5000" oninput="onPrizeChanged()"
+                        class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-emerald-400">
+                </div>
+                <div>
+                    <label for="targetId" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">ID гравця</label>
+                    <input type="number" id="targetId" placeholder="Напр. 118" oninput="onParamsChanged()"
+                        class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-amber-300">
+                </div>
+                <div>
+                    <label id="extra-param-label" for="extraParam" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">ID скіну / авто</label>
+                    <input type="number" id="extraParam" value="196" oninput="onParamsChanged()"
+                        class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-sky-300">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Вибір заходу (14 класичних МП) -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <label for="eventSelect" class="text-xs font-bold uppercase tracking-wider text-indigo-400">1. Вибір заходу</label>
+                <button type="button" onclick="resetSteps()" class="text-xs font-semibold text-slate-300 active:text-white bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                    Скинути ✓
+                </button>
+            </div>
+
+            <select id="eventSelect" onchange="selectEvent(this.value)"
+                class="w-full bg-slate-950 border border-indigo-500/60 focus:border-indigo-400 focus:outline-none rounded-xl px-3 py-3 text-sm font-bold text-white">
+            </select>
+
+            <!-- Швидкі кнопки популярних заходів -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5" id="quick-pills"></div>
+        </section>
+
+        <!-- 3. Правила режиму (автоматично змінюються під обраний івент) -->
+        <section class="bg-slate-900 border border-amber-500/35 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                        Правила режиму: <span id="rules-mode-title" class="text-white">Дуель</span>
+                    </h2>
+                    <p class="text-[11px] text-slate-400">Натисни на рядок або кнопку, щоб скопіювати для гравців</p>
+                </div>
+                <button type="button" onclick="copyAllModeRules()"
+                    class="bg-amber-500 active:bg-amber-400 text-slate-950 text-xs font-extrabold px-3.5 py-2.5 rounded-xl shrink-0 shadow">
+                    Копіювати правила 📋
+                </button>
+            </div>
+
+            <!-- Готовий текст правил для швидкої вставки в чат -->
+            <div onclick="copyAllModeRules()"
+                class="tap-card cursor-pointer bg-slate-950 active:bg-slate-800/80 border border-slate-800 rounded-xl p-2.5 text-xs text-amber-100 leading-relaxed">
+                <span id="mode-rules-summary"></span>
+            </div>
+
+            <!-- Окремі пункти правил режиму -->
+            <div id="mode-rules-list" class="space-y-1.5"></div>
+        </section>
+
+        <!-- 4. Команди заходу (суворо по одній команді на крок, починаючи з /tpvw 2) -->
+        <section class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">2. Команди заходу (по одній)</h2>
+                <span id="steps-progress" class="text-xs font-mono font-bold text-emerald-400">0 / 9</span>
+            </div>
+            <div id="commands-list" class="space-y-2"></div>
+        </section>
+
+        <!-- 5. Генератор рандомного ID (діапазон 1-30 або власний список) -->
+        <section class="bg-slate-900 border border-sky-500/30 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">3. Генератор рандомного ID</span>
+                <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-xs font-semibold">
+                    <button type="button" id="rnd-mode-range" onclick="setRandomMode('range')" class="px-3 py-1.5 rounded-md bg-sky-600 text-white">1–30</button>
+                    <button type="button" id="rnd-mode-list" onclick="setRandomMode('list')" class="px-3 py-1.5 rounded-md text-slate-400">Список</button>
+                </div>
+            </div>
+
+            <div id="rnd-range-controls" class="grid grid-cols-2 gap-2">
+                <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
+                    <span class="text-xs text-slate-400 font-semibold">Від:</span>
+                    <input type="number" id="rndMin" value="1" oninput="saveSettings()" class="w-full bg-transparent text-xs font-mono font-bold text-white focus:outline-none">
+                </div>
+                <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
+                    <span class="text-xs text-slate-400 font-semibold">До:</span>
+                    <input type="number" id="rndMax" value="30" oninput="saveSettings()" class="w-full bg-transparent text-xs font-mono font-bold text-white focus:outline-none">
+                </div>
+            </div>
+
+            <div id="rnd-list-controls" class="hidden">
+                <input type="text" id="rndCustomList" value="89, 25, 14, 7, 19, 3, 28, 11" placeholder="Наприклад: 89, 25, 14..." oninput="saveSettings()"
+                    class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 focus:outline-none rounded-xl px-3 py-2.5 text-xs font-mono font-semibold text-sky-200">
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="rollRandomId()" class="flex-1 bg-sky-600 active:bg-sky-500 text-white font-bold text-xs py-3 px-3 rounded-xl shadow flex items-center justify-between">
+                    <span>🎲 Вибрати та скопіювати</span>
+                    <span id="rnd-result-badge" class="bg-slate-950/70 text-sky-200 font-mono text-sm font-extrabold px-2.5 py-0.5 rounded-lg border border-sky-400/30">—</span>
+                </button>
+                <button type="button" onclick="applyRandomToField('target')" class="bg-slate-800 active:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-xs py-3 px-3 rounded-xl shrink-0">
+                    В гравця
+                </button>
+                <button type="button" onclick="applyRandomToField('extra')" class="bg-slate-800 active:bg-slate-700 border border-slate-700 text-sky-300 font-bold text-xs py-3 px-3 rounded-xl shrink-0">
+                    В скін/авто
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. Швидкий /pay та RP-відігровка гаманця -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">4. Видача призу та RP гаманця</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="copyPayCommand()"
+                    class="bg-emerald-600 active:bg-emerald-500 text-white font-bold text-xs py-3 px-3 rounded-xl shadow flex items-center justify-between">
+                    <span>💰 Видати приз</span>
+                    <span id="pay-cmd-preview" class="font-mono bg-emerald-950/50 px-2 py-0.5 rounded text-[11px]">/pay [ID] 50000</span>
+                </button>
+
+                <button type="button" onclick="copyAllRpWallet()"
+                    class="bg-slate-800 active:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-between">
+                    <span>👛 Все RP гаманця</span>
+                    <span class="text-indigo-400 text-[11px] font-bold">Копія</span>
+                </button>
+            </div>
+
+            <div class="space-y-1.5 pt-0.5">
+                <button type="button" onclick="copyText('/me засунув праву руку в праву кишеню, після чого витяг з нього гаманець', 'Рядок 1 RP скопійовано!')"
+                    class="w-full text-left bg-slate-950 active:bg-slate-800 border border-slate-800 rounded-xl px-3 py-2.5 font-mono text-[11px] text-slate-300 flex items-center justify-between gap-2">
+                    <span class="truncate">/me засунув праву руку в праву кишеню, після чого витяг з нього гаманець</span>
+                    <span class="text-indigo-400 font-sans font-bold shrink-0">Копія</span>
+                </button>
+                <button type="button" onclick="copyText('/do Гаманець з грошима в правій кишені штанів.', 'Рядок 2 RP скопійовано!')"
+                    class="w-full text-left bg-slate-950 active:bg-slate-800 border border-slate-800 rounded-xl px-3 py-2.5 font-mono text-[11px] text-slate-300 flex items-center justify-between gap-2">
+                    <span class="truncate">/do Гаманець з грошима в правій кишені штанів.</span>
+                    <span class="text-indigo-400 font-sans font-bold shrink-0">Копія</span>
+                </button>
+                <button type="button" onclick="copyText('/me витягнувши гаманець з кишені, відкрив його, після чого діставши пару купюр передав їх людині навпроти', 'Рядок 3 RP скопійовано!')"
+                    class="w-full text-left bg-slate-950 active:bg-slate-800 border border-slate-800 rounded-xl px-3 py-2.5 font-mono text-[11px] text-slate-300 flex items-center justify-between gap-2">
+                    <span class="truncate">/me витягнувши гаманець з кишені, відкрив його...</span>
+                    <span class="text-indigo-400 font-sans font-bold shrink-0">Копія</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. Редагована заявка в Discord -->
+        <section class="bg-slate-900 border border-indigo-500/40 rounded-2xl p-3 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400">5. Заявка в Discord</h2>
+                <button type="button" onclick="resetDiscordToNow()"
+                    class="text-xs font-bold bg-indigo-600/25 text-indigo-300 border border-indigo-500/40 active:bg-indigo-600 active:text-white px-3 py-1.5 rounded-lg">
+                    Зараз 🕒
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label for="discordEventName" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">2. Назва МП</label>
+                    <input type="text" id="discordEventName" oninput="onDiscordManualEdit()"
+                        class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-bold text-white">
+                </div>
+                <div>
+                    <label for="discordPrizeText" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">3. Приз</label>
+                    <input type="text" id="discordPrizeText" value="50.000" oninput="onDiscordManualEdit()"
+                        class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-emerald-400">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label for="discordDateText" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">4а. Дата</label>
+                    <div class="flex items-center gap-1">
+                        <input type="text" id="discordDateText" placeholder="8.12.2026" oninput="renderDiscordPreview()"
+                            class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-sky-300">
+                        <label class="shrink-0 w-10 h-10 bg-slate-800 active:bg-slate-700 border border-slate-700 rounded-xl flex items-center justify-center cursor-pointer relative overflow-hidden" title="Обрати дату">
+                            <span class="text-sm">📅</span>
+                            <input type="date" id="nativeDatePicker" onchange="applyNativeDate(this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="discordTimeText" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">4б. Час</label>
+                    <div class="flex items-center gap-1">
+                        <input type="text" id="discordTimeText" placeholder="15:00" oninput="renderDiscordPreview()"
+                            class="w-full bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-amber-300">
+                        <label class="shrink-0 w-10 h-10 bg-slate-800 active:bg-slate-700 border border-slate-700 rounded-xl flex items-center justify-center cursor-pointer relative overflow-hidden" title="Обрати час">
+                            <span class="text-sm">⏰</span>
+                            <input type="time" id="nativeTimePicker" onchange="applyNativeTime(this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Швидкі кнопки часу -->
+            <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="setQuickTime('now')"
+                    class="py-2.5 px-1.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">
+                    Зараз (<span id="lbl-t-now">09:47</span>)
+                </button>
+                <button type="button" onclick="setQuickTime('plus15')"
+                    class="py-2.5 px-1.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">
+                    +15 хв (<span id="lbl-t-15">10:02</span>)
+                </button>
+                <button type="button" onclick="setQuickTime('round')"
+                    class="py-2.5 px-1.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">
+                    Рівна (<span id="lbl-t-round">09:00</span>)
+                </button>
+                <button type="button" onclick="setQuickTime('nextHour')"
+                    class="py-2.5 px-1.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">
+                    +1 год (<span id="lbl-t-next">10:00</span>)
+                </button>
+            </div>
+
+            <!-- Попередній перегляд заявки -->
+            <pre id="discord-preview"
+                class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs sm:text-sm text-slate-100 leading-relaxed select-all whitespace-pre-wrap"></pre>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="copyDiscordForm(false)"
+                    class="w-full bg-indigo-600 active:bg-indigo-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl shadow flex items-center justify-center gap-2">
+                    <span>📋 Копіювати заявку</span>
+                </button>
+                <button type="button" onclick="copyDiscordForm(true)"
+                    class="w-full bg-emerald-600 active:bg-emerald-500 text-white font-bold text-xs py-3.5 px-4 rounded-xl shadow flex items-center justify-center gap-2">
+                    <span>✅ Копіювати і зарахувати (+1 МП)</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Обов'язковий перший крок для віртуального світу
+        const VIRTUAL_WORLD_STEP = {
+            label: "Віртуальний світ",
+            cmd: "/tpvw 2"
+        };
+
+        // 14 класичних стандартних заходів (одна команда на крок + правила режиму під кожен захід)
+        const EVENTS_DATA = [
+            {
+                id: 1,
+                name: "Дуель",
+                shortName: "Дуель",
+                quick: true,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Дуель. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача Deagle (ID 24, 500 пт)", cmd: "/givegunr 24 500 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Дуелі: виходимо по 2 гравці, без команди не стріляти, без аптечок, тімінгу та втечі. Порушення = спавн!",
+                rules: [
+                    "Виходимо на дуель по 2 гравці та не стріляємо без команди організатора",
+                    "Використовувати аптечки, броню або наркотики заборонено",
+                    "Тімитися, тікати від бою або виходити за межі майданчика заборонено"
+                ]
+            },
+            {
+                id: 2,
+                name: "Заруба на М4",
+                shortName: "Заруба на М4",
+                quick: true,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Заруба на М4. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача M4 (ID 31, 500 пт)", cmd: "/givegunr 31 500 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Заруби на М4: кожен сам за себе, без аптечок, тімінгу, ховання за адміном та кемперства. Порушення = спавн!",
+                rules: [
+                    "Кожен грає сам за себе — тімитися в союзи заборонено",
+                    "Використовувати аптечки та хіл під час заруби заборонено",
+                    "Ховатися за адміністратором або сидіти АФК на місці заборонено"
+                ]
+            },
+            {
+                id: 3,
+                name: "Заруба на АК-47",
+                shortName: "Заруба на АК-47",
+                quick: true,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Заруба на АК-47. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача АК-47 (ID 30, 500 пт)", cmd: "/givegunr 30 500 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Заруби на АК-47: без аптечок, без тімінгу, не ховатись за адміном та не кемперити. Порушення = спавн!",
+                rules: [
+                    "Кожен грає сам за себе — об'єднуватися в команди заборонено",
+                    "Використовувати аптечки під час бою заборонено",
+                    "Ховатися за адміністратором або стояти без руху заборонено"
+                ]
+            },
+            {
+                id: 4,
+                name: "Король Deagle",
+                shortName: "Король Deagle",
+                quick: true,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Король Deagle. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача Deagle (ID 24, 500 пт)", cmd: "/givegunr 24 500 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Король Deagle: б'ємося лише на Deagle, без аптечок, тімінгу, ховання за адміном та кемперства. Порушення = спавн!",
+                rules: [
+                    "Б'ємося виключно на Deagle, кожен сам за себе",
+                    "Використовувати аптечки або тімитися заборонено",
+                    "Ховатися за адміністратором або кемперити заборонено"
+                ]
+            },
+            {
+                id: 5,
+                name: "Командний бій М4",
+                shortName: "Командний бій М4",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Командний бій М4. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача M4 (ID 31, 500 пт)", cmd: "/givegunr 31 500 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Командного бою М4: граємо за свою команду, без аптечок, без вогню до старту та без довгого кемперства. Порушення = спавн!",
+                rules: [
+                    "Ділимося на дві команди та граємо строго за свою сторону",
+                    "Використовувати аптечки або стріляти до команди старту заборонено",
+                    "Затягувати бій і кемперити на позиції заборонено"
+                ]
+            },
+            {
+                id: 6,
+                name: "Командний бій АК-47",
+                shortName: "Командний бій АК-47",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Командний бій АК-47. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача АК-47 (ID 30, 500 пт)", cmd: "/givegunr 30 500 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Командного бою АК-47: граємо за свою команду, без аптечок, без тімінгу з суперниками та без кемперства. Порушення = спавн!",
+                rules: [
+                    "Дотримуємося командного поділу та не порушуємо стрій до старту",
+                    "Використовувати аптечки під час бою заборонено",
+                    "Тімитися з протилежною командою або кемперити заборонено"
+                ]
+            },
+            {
+                id: 7,
+                name: "Снайперська дуель",
+                shortName: "Снайперська дуель",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Снайперська дуель. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача Sniper Rifle (ID 34, 200 пт)", cmd: "/givegunr 34 200 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Снайперської дуелі: без аптечок, без тімінгу, без ховання за адміном та виходу за зону. Порушення = спавн!",
+                rules: [
+                    "Стріляємо лише зі снайперської гвинтівки, без аптечок та тімінгу",
+                    "Ховатися за адміністратором або виходити за межі локації заборонено",
+                    "Порушення правил карається миттєвим спавном"
+                ]
+            },
+            {
+                id: 8,
+                name: "Бій на дробовиках",
+                shortName: "Бій на дробовиках",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Бій на дробовиках. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача Shotgun (ID 25, 250 пт)", cmd: "/givegunr 25 250 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Бою на дробовиках: кожен сам за себе, постійно рухаємось, без аптечок та тімінгу. Порушення = спавн!",
+                rules: [
+                    "Кожен грає сам за себе — тімитися та ховатися за адміном заборонено",
+                    "Використовувати аптечки під час бою заборонено",
+                    "Стояти на одному місці або заважати бою заборонено"
+                ]
+            },
+            {
+                id: 9,
+                name: "Кулачний бій",
+                shortName: "Кулачний бій",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Кулачний бій. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Кулачного бою: б'ємося лише на кулаках, без аптечок, тімінгу та втечі по колу. Порушення = спавн!",
+                rules: [
+                    "Б'ємося виключно на кулаках — будь-яка зброя заборонена",
+                    "Використовувати аптечки або об'єднуватися в союзи заборонено",
+                    "Тікати від бою та бігати по колу без удару заборонено"
+                ]
+            },
+            {
+                id: 10,
+                name: "Хованки",
+                shortName: "Хованки",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Хованки. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Старт ховання", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Хованок: без масок, аптечок, текстур та виходу за зону, коли знайшли — не тікаємо. Порушення = спавн!",
+                rules: [
+                    "Використовувати маски, аптечки або баги текстур заборонено",
+                    "Виходити за межі виділеної зони заборонено",
+                    "Коли вас знайшли — не тікаємо, стоїмо на місці"
+                ]
+            },
+            {
+                id: 11,
+                name: "Російська рулетка",
+                shortName: "Російська рулетка",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Російська рулетка. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Зняття заморозки (стояти в строю)", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Російської рулетки: стоїмо рівно в строю, не рухаємось, без аптечок та розмов. Порушення = спавн!",
+                rules: [
+                    "Стоїмо рівно в строю та не виходимо зі свого місця без команди",
+                    "Використовувати аптечки або перебивати організатора заборонено",
+                    "Порушення дисципліни в строю карається спавном"
+                ]
+            },
+            {
+                id: 12,
+                name: "Виживання",
+                shortName: "Виживання",
+                quick: false,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Виживання. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Старт заходу", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Виживання: ухиляємось і виживаємо, без аптечок, масок, текстур та виходу за зону. Порушення = спавн!",
+                rules: [
+                    "Завдання — ухилятися та вижити в межах дозволеної зони",
+                    "Використовувати аптечки, маски або залазити в текстури заборонено",
+                    "Вихід за межі майданчика карається спавном"
+                ]
+            },
+            {
+                id: 13,
+                name: "Перегони / Дербі",
+                shortName: "Перегони / Дербі",
+                quick: false,
+                extraType: "car",
+                defaultExtra: "411",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Перегони / Дербі. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Видача броні учасникам", cmd: "/setarmr 50 100" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Видача транспорту", cmd: "/veh {extra} 50" },
+                    { label: "Старт заїзду", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Перегонів / Дербі: не виходити з авто, без аптечок, ремонту та зброї. Порушення = спавн!",
+                rules: [
+                    "Виходити зі свого авто під час заїзду або дербі заборонено",
+                    "Використовувати аптечки, ремкомплекти або будь-яку зброю заборонено",
+                    "Порушення правил карається миттєвим спавном"
+                ]
+            },
+            {
+                id: 14,
+                name: "Цифровий бум",
+                shortName: "Цифровий бум",
+                quick: true,
+                extraType: "skin",
+                defaultExtra: "196",
+                steps: [
+                    { label: "Відкриття набору", cmd: "/startmp 50 Цифровий бум. Приз: {prize} грн" },
+                    { label: "Закриття набору", cmd: "/stopmp" },
+                    { label: "Заморозка учасників", cmd: "/freezer 50" },
+                    { label: "Видача HP учасникам", cmd: "/sethpr 50" },
+                    { label: "Очищення зброї учасникам", cmd: "/resetgunr 50" },
+                    { label: "Розморозка учасників", cmd: "/unfreezer 50" }
+                ],
+                chatSummary: "Правила Цифрового буму: відповідаємо у чат без флуду, мату, біндерів та зброї. Порушення = спавн!",
+                rules: [
+                    "Відповідаємо у чат без флуду та нецензурної лексики",
+                    "Використовувати біндери/скрипти або наносити шкоду заборонено",
+                    "Порушувати стрій або заважати організатору заборонено"
+                ]
+            }
+        ];
+
+        // Стан програми
+        let currentEventId = 1;
+        let completedSteps = {};
+        let dailyNorm = 0;
+        let isX2Mode = false;
+        let randomMode = 'range';
+        let lastRolledId = null;
+        let discordCustomName = false;
+        let discordCustomPrize = false;
+        let toastTimeout = null;
+
+        function getEventSteps(ev) {
+            if (!ev) return [];
+            return [VIRTUAL_WORLD_STEP, ...ev.steps];
+        }
+
+        window.onload = function () {
+            loadSettings();
+            populateEventDropdown();
+            renderQuickPills();
+            updateQuickTimeLabels();
+            resetDiscordToNow(false);
+            selectEvent(currentEventId, false);
+            setInterval(updateQuickTimeLabels, 20000);
+        };
+
+        function loadSettings() {
+            try {
+                const savedNick = localStorage.getItem('em_classic_nick');
+                const savedPrize = localStorage.getItem('em_classic_prize');
+                const savedEvent = localStorage.getItem('em_classic_event');
+                const savedDate = localStorage.getItem('em_classic_date');
+                const savedNorm = localStorage.getItem('em_classic_norm');
+                const savedX2 = localStorage.getItem('em_classic_x2');
+                const savedRndMode = localStorage.getItem('em_classic_rnd_mode');
+                const savedRndMin = localStorage.getItem('em_classic_rnd_min');
+                const savedRndMax = localStorage.getItem('em_classic_rnd_max');
+                const savedRndList = localStorage.getItem('em_classic_rnd_list');
+
+                if (savedNick) document.getElementById('adminNick').value = savedNick;
+                if (savedPrize) document.getElementById('prizeAmount').value = savedPrize;
+                if (savedEvent) currentEventId = parseInt(savedEvent, 10) || 1;
+                if (savedRndMin) document.getElementById('rndMin').value = savedRndMin;
+                if (savedRndMax) document.getElementById('rndMax').value = savedRndMax;
+                if (savedRndList) document.getElementById('rndCustomList').value = savedRndList;
+                if (savedRndMode) setRandomMode(savedRndMode, false);
+
+                const todayKey = new Date().toLocaleDateString('uk-UA');
+                if (savedDate === todayKey) {
+                    dailyNorm = parseInt(savedNorm, 10) || 0;
+                    isX2Mode = savedX2 === '1';
+                } else {
+                    dailyNorm = 0;
+                    localStorage.setItem('em_classic_date', todayKey);
+                }
+            } catch (e) {}
+            updateNormDisplay();
+        }
+
+        function saveSettings() {
+            try {
+                const todayKey = new Date().toLocaleDateString('uk-UA');
+                localStorage.setItem('em_classic_date', todayKey);
+                localStorage.setItem('em_classic_nick', document.getElementById('adminNick').value);
+                localStorage.setItem('em_classic_prize', document.getElementById('prizeAmount').value);
+                localStorage.setItem('em_classic_event', String(currentEventId));
+                localStorage.setItem('em_classic_norm', String(dailyNorm));
+                localStorage.setItem('em_classic_x2', isX2Mode ? '1' : '0');
+                localStorage.setItem('em_classic_rnd_mode', randomMode);
+                localStorage.setItem('em_classic_rnd_min', document.getElementById('rndMin').value);
+                localStorage.setItem('em_classic_rnd_max', document.getElementById('rndMax').value);
+                localStorage.setItem('em_classic_rnd_list', document.getElementById('rndCustomList').value);
+            } catch (e) {}
+        }
+
+        // Лічильник норми (4 або X2 = 8)
+        function changeNorm(delta) {
+            dailyNorm = Math.max(0, Math.min(20, dailyNorm + delta));
+            saveSettings();
+            updateNormDisplay();
+            if (delta > 0) {
+                const target = isX2Mode ? 8 : 4;
+                showToast(`Норма: ${dailyNorm} / ${target}`);
+            }
+        }
+
+        function toggleX2Mode() {
+            isX2Mode = !isX2Mode;
+            saveSettings();
+            updateNormDisplay();
+            showToast(isX2Mode ? 'Режим X2 (8 МП)' : 'Звичайна норма (4 МП)');
+        }
+
+        function updateNormDisplay() {
+            const target = isX2Mode ? 8 : 4;
+            const counterEl = document.getElementById('norm-counter');
+            const x2Tag = document.getElementById('x2-tag');
+            const x2Btn = document.getElementById('x2-toggle-btn');
+
+            x2Tag.classList.toggle('hidden', !isX2Mode);
+            if (isX2Mode) {
+                x2Btn.className = 'h-9 px-2.5 rounded-lg bg-amber-500 text-slate-950 border border-amber-400 font-extrabold text-xs';
+            } else {
+                x2Btn.className = 'h-9 px-2.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-700 font-extrabold text-xs';
+            }
+
+            counterEl.className = `text-xs font-extrabold ${dailyNorm >= target ? 'text-emerald-400' : 'text-amber-400'}`;
+            counterEl.textContent = `${dailyNorm} / ${target}`;
+        }
+
+        function onParamsChanged() {
+            saveSettings();
+            renderAll();
+        }
+
+        function onPrizeChanged() {
+            const val = document.getElementById('prizeAmount').value;
+            if (!discordCustomPrize) {
+                document.getElementById('discordPrizeText').value = formatPrizeWithDots(val);
+            }
+            saveSettings();
+            renderAll();
+        }
+
+        function populateEventDropdown() {
+            const select = document.getElementById('eventSelect');
+            select.innerHTML = EVENTS_DATA.map(ev =>
+                `<option value="${ev.id}">${ev.id}. ${ev.name}</option>`
+            ).join('');
+            select.value = currentEventId;
+        }
+
+        function renderQuickPills() {
+            const container = document.getElementById('quick-pills');
+            container.innerHTML = EVENTS_DATA.filter(e => e.quick).map(ev => {
+                const isActive = ev.id === currentEventId;
+                return `<button type="button" onclick="selectEvent(${ev.id})"
+                    class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                        isActive
+                        ? 'bg-indigo-600 text-white border-indigo-400'
+                        : 'bg-slate-950 text-slate-300 border-slate-800 active:bg-slate-800'
+                    }">⚡ ${ev.name}</button>`;
+            }).join('');
+        }
+
+        function selectEvent(id, resetProgress = true) {
+            currentEventId = parseInt(id, 10);
+            document.getElementById('eventSelect').value = currentEventId;
+
+            const ev = EVENTS_DATA.find(e => e.id === currentEventId);
+            if (!ev) return;
+
+            const extraLabel = document.getElementById('extra-param-label');
+            const extraInput = document.getElementById('extraParam');
+            if (ev.extraType === 'car') {
+                extraLabel.textContent = 'ID авто';
+                extraInput.value = ev.defaultExtra || '411';
+            } else {
+                extraLabel.textContent = 'ID скіну';
+                extraInput.value = ev.defaultExtra || '196';
+            }
+
+            if (!discordCustomName) {
+                document.getElementById('discordEventName').value = ev.shortName;
+            }
+
+            if (resetProgress) {
+                completedSteps = {};
+            }
+
+            saveSettings();
+            renderQuickPills();
+            renderAll();
+        }
+
+        function formatCommand(template) {
+            const prize = document.getElementById('prizeAmount').value.trim() || '50000';
+            const targetId = document.getElementById('targetId').value.trim() || '[ID]';
+            const extra = document.getElementById('extraParam').value.trim() || '196';
+
+            return template
+                .replace(/\{prize\}/g, prize)
+                .replace(/\{id\}/g, targetId)
+                .replace(/\{extra\}/g, extra);
+        }
+
+        function formatPrizeWithDots(rawVal) {
+            const digits = String(rawVal || '50000').replace(/\D/g, '');
+            if (!digits) return '50.000';
+            return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function renderAll() {
+            const ev = EVENTS_DATA.find(e => e.id === currentEventId);
+            if (!ev) return;
+
+            // Оновлення блоку "Правила режиму" під вибраний захід
+            document.getElementById('rules-mode-title').textContent = ev.name;
+            document.getElementById('mode-rules-summary').textContent = ev.chatSummary;
+            document.getElementById('mode-rules-list').innerHTML = ev.rules.map(rule => `
+                <button type="button" onclick="copyText('${escapeJs(rule)}', 'Правило скопійовано!')"
+                    class="w-full text-left bg-slate-950 active:bg-slate-800 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 flex items-center justify-between gap-2">
+                    <span class="leading-snug">${escapeHtml(rule)}</span>
+                    <span class="text-amber-400 font-bold shrink-0 text-[11px]">Копія</span>
+                </button>
+            `).join('');
+
+            // Оновлення списку команд (одна команда на крок, починаючи з /tpvw 2)
+            const allSteps = getEventSteps(ev);
+            const listEl = document.getElementById('commands-list');
+            let doneCount = 0;
+
+            listEl.innerHTML = allSteps.map((step, idx) => {
+                const isDone = !!completedSteps[idx];
+                if (isDone) doneCount++;
+                const cmdText = formatCommand(step.cmd);
+                const isWorldStep = idx === 0;
+
+                return `
+                <div onclick="executeStep(${idx})"
+                    class="tap-card cursor-pointer rounded-xl p-3 border transition-all flex items-center justify-between gap-2.5 ${
+                        isDone
+                        ? 'bg-emerald-950/35 border-emerald-500/45'
+                        : isWorldStep
+                            ? 'bg-violet-950/30 border-violet-500/45 active:bg-violet-900/40'
+                            : 'bg-slate-900 border-slate-800 active:bg-slate-800'
+                    }">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                            <span class="text-xs font-bold ${isDone ? 'text-emerald-400' : isWorldStep ? 'text-violet-300' : 'text-slate-400'}">
+                                ${idx + 1}. ${escapeHtml(step.label)}
+                            </span>
+                            ${isDone ? '<span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">✓</span>' : ''}
+                        </div>
+                        <div class="font-mono text-xs sm:text-sm font-semibold ${isDone ? 'text-emerald-200' : 'text-white'} break-all">
+                            ${escapeHtml(cmdText)}
+                        </div>
+                    </div>
+                    <button type="button"
+                        class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold ${
+                            isDone
+                            ? 'bg-emerald-600/30 text-emerald-300 border border-emerald-500/40'
+                            : isWorldStep
+                                ? 'bg-violet-600 text-white'
+                                : 'bg-indigo-600 text-white'
+                        }">
+                        ${isDone ? 'Ще раз' : 'Копія'}
+                    </button>
+                </div>`;
+            }).join('');
+
+            document.getElementById('steps-progress').textContent = `${doneCount} / ${allSteps.length}`;
+
+            const targetId = document.getElementById('targetId').value.trim() || '[ID]';
+            const prize = document.getElementById('prizeAmount').value.trim() || '50000';
+            document.getElementById('pay-cmd-preview').textContent = `/pay ${targetId} ${prize}`;
+
+            renderDiscordPreview();
+        }
+
+        function copyAllModeRules() {
+            const ev = EVENTS_DATA.find(e => e.id === currentEventId);
+            if (!ev) return;
+            copyText(ev.chatSummary, `Правила "${ev.name}" скопійовано!`);
+        }
+
+        function executeStep(idx) {
+            const ev = EVENTS_DATA.find(e => e.id === currentEventId);
+            const allSteps = getEventSteps(ev);
+            const step = allSteps[idx];
+            if (!step) return;
+
+            copyText(formatCommand(step.cmd));
+            completedSteps[idx] = true;
+            renderAll();
+        }
+
+        function resetSteps() {
+            completedSteps = {};
+            renderAll();
+            showToast('Галочки скинуто');
+        }
+
+        // Генератор рандомного ID
+        function setRandomMode(mode, shouldSave = true) {
+            randomMode = mode;
+            const rangeBox = document.getElementById('rnd-range-controls');
+            const listBox = document.getElementById('rnd-list-controls');
+            const btnRange = document.getElementById('rnd-mode-range');
+            const btnList = document.getElementById('rnd-mode-list');
+
+            if (mode === 'list') {
+                rangeBox.classList.add('hidden');
+                listBox.classList.remove('hidden');
+                btnList.className = 'px-3 py-1.5 rounded-md bg-sky-600 text-white';
+                btnRange.className = 'px-3 py-1.5 rounded-md text-slate-400';
+            } else {
+                listBox.classList.add('hidden');
+                rangeBox.classList.remove('hidden');
+                btnRange.className = 'px-3 py-1.5 rounded-md bg-sky-600 text-white';
+                btnList.className = 'px-3 py-1.5 rounded-md text-slate-400';
+            }
+            if (shouldSave) saveSettings();
+        }
+
+        function rollRandomId() {
+            let chosen = null;
+            if (randomMode === 'list') {
+                const raw = document.getElementById('rndCustomList').value;
+                const items = raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+                if (items.length === 0) {
+                    showToast('Список ID порожній!');
+                    return;
+                }
+                chosen = items[Math.floor(Math.random() * items.length)];
+            } else {
+                let min = parseInt(document.getElementById('rndMin').value, 10);
+                let max = parseInt(document.getElementById('rndMax').value, 10);
+                if (isNaN(min)) min = 1;
+                if (isNaN(max)) max = 30;
+                if (min > max) [min, max] = [max, min];
+                chosen = String(Math.floor(Math.random() * (max - min + 1)) + min);
+            }
+
+            lastRolledId = chosen;
+            document.getElementById('rnd-result-badge').textContent = chosen;
+            copyText(chosen, `Випало ID ${chosen} — скопійовано!`);
+        }
+
+        function applyRandomToField(fieldType) {
+            if (!lastRolledId) {
+                rollRandomId();
+            }
+            if (fieldType === 'target') {
+                document.getElementById('targetId').value = lastRolledId;
+                showToast(`ID ${lastRolledId} підставлено в гравця`);
+            } else {
+                document.getElementById('extraParam').value = lastRolledId;
+                showToast(`ID ${lastRolledId} підставлено в скін/авто`);
+            }
+            renderAll();
+        }
+
+        // /pay та RP гаманця
+        function copyPayCommand() {
+            const targetId = document.getElementById('targetId').value.trim();
+            const prize = document.getElementById('prizeAmount').value.trim() || '50000';
+            if (!targetId) {
+                showToast('Впиши ID гравця!');
+                document.getElementById('targetId').focus();
+                return;
+            }
+            copyText(`/pay ${targetId} ${prize}`);
+        }
+
+        function copyAllRpWallet() {
+            const rpText = "/me засунув праву руку в праву кишеню, після чого витяг з нього гаманець\n/do Гаманець з грошима в правій кишені штанів.\n/me витягнувши гаманець з кишені, відкрив його, після чого діставши пару купюр передав їх людині навпроти";
+            copyText(rpText, 'Усе RP гаманця скопійовано!');
+        }
+
+        // Дата і час для заявки в Discord
+        function formatDateObj(dateObj) {
+            return `${dateObj.getDate()}.${dateObj.getMonth() + 1}.${dateObj.getFullYear()}`;
+        }
+
+        function formatTimeObj(dateObj, forceZeroMins = false) {
+            const hh = String(dateObj.getHours()).padStart(2, '0');
+            const min = forceZeroMins ? '00' : String(dateObj.getMinutes()).padStart(2, '0');
+            return `${hh}:${min}`;
+        }
+
+        function updateQuickTimeLabels() {
+            const now = new Date();
+            const plus15 = new Date(now.getTime() + 15 * 60000);
+            const nextHour = new Date(now.getTime() + 60 * 60000);
+
+            document.getElementById('lbl-t-now').textContent = formatTimeObj(now, false);
+            document.getElementById('lbl-t-15').textContent = formatTimeObj(plus15, false);
+            document.getElementById('lbl-t-round').textContent = formatTimeObj(now, true);
+            document.getElementById('lbl-t-next').textContent = formatTimeObj(nextHour, true);
+        }
+
+        function setQuickTime(mode) {
+            const now = new Date();
+            let target = new Date(now);
+            let zeroMins = false;
+
+            if (mode === 'plus15') {
+                target = new Date(now.getTime() + 15 * 60000);
+            } else if (mode === 'round') {
+                zeroMins = true;
+            } else if (mode === 'nextHour') {
+                target = new Date(now.getTime() + 60 * 60000);
+                zeroMins = true;
+            }
+
+            document.getElementById('discordDateText').value = formatDateObj(target);
+            document.getElementById('discordTimeText').value = formatTimeObj(target, zeroMins);
+            renderDiscordPreview();
+            showToast(`Час: ${document.getElementById('discordTimeText').value}`);
+        }
+
+        function resetDiscordToNow(withToast = true) {
+            const now = new Date();
+            const ev = EVENTS_DATA.find(e => e.id === currentEventId);
+            discordCustomName = false;
+            discordCustomPrize = false;
+
+            if (ev) {
+                document.getElementById('discordEventName').value = ev.shortName;
+            }
+            document.getElementById('discordPrizeText').value = formatPrizeWithDots(document.getElementById('prizeAmount').value);
+            document.getElementById('discordDateText').value = formatDateObj(now);
+            document.getElementById('discordTimeText').value = formatTimeObj(now, false);
+
+            renderDiscordPreview();
+            if (withToast) {
+                showToast('Дату і час оновлено!');
+            }
+        }
+
+        function applyNativeDate(isoVal) {
+            if (!isoVal) return;
+            const parts = isoVal.split('-');
+            if (parts.length === 3) {
+                const formatted = `${parseInt(parts[2], 10)}.${parseInt(parts[1], 10)}.${parts[0]}`;
+                document.getElementById('discordDateText').value = formatted;
+                renderDiscordPreview();
+                showToast(`Дата: ${formatted}`);
+            }
+        }
+
+        function applyNativeTime(timeVal) {
+            if (!timeVal) return;
+            document.getElementById('discordTimeText').value = timeVal;
+            renderDiscordPreview();
+            showToast(`Час: ${timeVal}`);
+        }
+
+        function onDiscordManualEdit() {
+            discordCustomName = true;
+            discordCustomPrize = true;
+            renderDiscordPreview();
+        }
+
+        function renderDiscordPreview() {
+            const nick = document.getElementById('adminNick').value.trim() || 'Cain_Clain';
+            const evName = document.getElementById('discordEventName').value.trim() || 'Дуель';
+            const prizeStr = document.getElementById('discordPrizeText').value.trim() || '50.000';
+            const dateStr = document.getElementById('discordDateText').value.trim() || formatDateObj(new Date());
+            const timeStr = document.getElementById('discordTimeText').value.trim() || formatTimeObj(new Date(), true);
+
+            const formatted = `1. ${nick}\n2. ${evName}\n3. ${prizeStr}\n4. ${dateStr} ${timeStr}`;
+            document.getElementById('discord-preview').textContent = formatted;
+        }
+
+        function copyDiscordForm(andCountNorm) {
+            const text = document.getElementById('discord-preview').textContent;
+            copyText(text, 'Заявку для Discord скопійовано!');
+            if (andCountNorm) {
+                changeNorm(1);
+            }
+        }
+
+        function copyText(text, customMsg = null) {
+            const msg = customMsg || `Скопійовано: ${text.length > 36 ? text.slice(0, 36) + '...' : text}`;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.top = '0';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+
+            try {
+                document.execCommand('copy');
+                showToast(msg);
+            } catch (err) {
+                showToast('Помилка копіювання');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = msg;
+
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 1800);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeJs(str) {
+            return String(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/\n/g, '\\n');
+        }
+    </script>
+
+<button id="st-fab" type="button" onclick="stOpen(true)" aria-label="Налаштування">⚙️</button>
+<div id="st-back" onclick="if(event.target===this)stOpen(false)">
+ <div id="st-sheet">
+  <div class="st-top"><h3>⚙️ Налаштування вигляду</h3><button type="button" onclick="stOpen(false)" style="font-size:22px;padding:4px 10px;color:var(--color-slate-400)">✕</button></div>
+  <div class="st-lbl">Тема</div><div class="st-themes" id="st-themes"></div>
+  <div class="st-lbl">Шрифт</div><div class="st-fonts" id="st-fonts"></div>
+  <div class="st-lbl">Розмір тексту: <span id="st-size-v">100%</span></div>
+  <input type="range" id="st-size" min="85" max="125" step="5" value="100" oninput="stSize(this.value)">
+  <div class="st-lbl">Функції</div>
+  <div class="st-row"><span>Вібрація при копіюванні<small>Короткий відгук при кожному копіюванні</small></span><button type="button" class="st-sw" id="sw-vib" onclick="stToggle('vib')"></button></div>
+  <div class="st-row"><span>Не вимикати екран<small>Екран не гасне, поки відкрито додаток</small></span><button type="button" class="st-sw" id="sw-awake" onclick="stToggle('awake')"></button></div>
+  <button type="button" class="st-btn" onclick="stReset()">Скинути вигляд до стандартного</button>
+ </div>
+</div>
+<script>
+(function(){
+ var THEMES=[['night','Нічна','#0f172a,#6366f1'],['amoled','AMOLED','#000,#4f46e5'],['ocean','Океан','#082131,#06b6d4'],['forest','Ліс','#0d2016,#84cc16'],['sunset','Захід','#271319,#f97316'],['violet','Фіолет','#190f2e,#a855f7'],['light','Світла','#fff,#6366f1']];
+ var BARS={night:'#020617',amoled:'#000000',ocean:'#04141f',forest:'#07140d',sunset:'#1a0d12',violet:'#100a1f',light:'#eef2f7'};
+ var FONTS=[['sys','Системний',"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',Arial,sans-serif","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"],
+  ['serif','З засічками',"Georgia,'Noto Serif','Times New Roman',serif","ui-monospace,Menlo,Consolas,monospace"],
+  ['round','Круглий',"ui-rounded,'Nunito','Varela Round','Segoe UI',Roboto,sans-serif","ui-monospace,Menlo,Consolas,monospace"],
+  ['mono','Моно',"ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"],
+  ['cond','Компактний',"'Roboto Condensed','Arial Narrow','Noto Sans',Arial,sans-serif","ui-monospace,Menlo,Consolas,monospace"],
+  ['hand','Рукописний',"'Segoe Print','Comic Sans MS','Chalkboard SE','Comic Neue',cursive","ui-monospace,Menlo,Consolas,monospace"]];
+ var K='em_ui_v1',S={theme:'night',font:'sys',size:100,vib:true,awake:false},lock=null;
+ try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+ function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+ function apply(){
+  var r=document.documentElement;r.setAttribute('data-theme',S.theme);
+  var f=FONTS.filter(function(x){return x[0]===S.font})[0]||FONTS[0];
+  r.style.setProperty('--font-sans',f[2]);r.style.setProperty('--font-mono',f[3]);
+  r.style.fontSize=S.size+'%';
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=BARS[S.theme]||'#020617';
+  try{if(window.AndroidUI&&AndroidUI.setBars)AndroidUI.setBars(BARS[S.theme]||'#020617',S.theme==='light')}catch(e){}
+ }
+ function build(){
+  document.getElementById('st-themes').innerHTML=THEMES.map(function(t){var c=t[2].split(',');return '<button type="button" class="st-th'+(S.theme===t[0]?' on':'')+'" onclick="stTheme(\''+t[0]+'\')"><i style="background:linear-gradient(135deg,'+c[0]+' 55%,'+c[1]+' 55%);border:1px solid rgba(128,128,128,.4)"></i>'+t[1]+'</button>'}).join('');
+  document.getElementById('st-fonts').innerHTML=FONTS.map(function(f){return '<button type="button" class="st-fn'+(S.font===f[0]?' on':'')+'" style="font-family:'+f[2]+'" onclick="stFont(\''+f[0]+'\')">'+f[1]+'</button>'}).join('');
+  document.getElementById('st-size').value=S.size;document.getElementById('st-size-v').textContent=S.size+'%';
+  document.getElementById('sw-vib').className='st-sw'+(S.vib?' on':'');
+  document.getElementById('sw-awake').className='st-sw'+(S.awake?' on':'');
+ }
+ async function wake(){
+  try{
+   if(S.awake&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',function(){lock=null})}
+   else if(!S.awake&&lock){await lock.release();lock=null}
+  }catch(e){}
+  try{if(window.AndroidUI&&AndroidUI.keepAwake)AndroidUI.keepAwake(!!S.awake)}catch(e){}
+ }
+ window.stOpen=function(o){document.getElementById('st-back').classList.toggle('open',o);if(o)build()};
+ window.stTheme=function(t){S.theme=t;save();apply();build()};
+ window.stFont=function(f){S.font=f;save();apply();build()};
+ window.stSize=function(v){S.size=+v;save();apply();document.getElementById('st-size-v').textContent=v+'%'};
+ window.stToggle=function(k){S[k]=!S[k];save();build();if(k==='awake')wake();if(k==='vib'&&S.vib&&navigator.vibrate)navigator.vibrate(30)};
+ window.stReset=function(){S={theme:'night',font:'sys',size:100,vib:true,awake:false};save();apply();build();wake()};
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
+ var orig=window.showToast;
+ window.showToast=function(m){if(orig)orig(m);if(S.vib&&navigator.vibrate)try{navigator.vibrate(22)}catch(e){}};
+ apply();wake();
+})();
+</script>
+</body>
+</html>
