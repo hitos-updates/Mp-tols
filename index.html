@@ -80,6 +80,7 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --blur-md: 12px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -239,6 +240,9 @@
   .pointer-events-none {
     pointer-events: none;
   }
+  .collapse {
+    visibility: collapse;
+  }
   .absolute {
     position: absolute;
   }
@@ -308,6 +312,15 @@
   .hidden {
     display: none;
   }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .list-item {
+    display: list-item;
+  }
+  .table {
+    display: table;
+  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -331,6 +344,9 @@
   }
   .w-10 {
     width: calc(var(--spacing) * 10);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
   }
   .w-full {
     width: 100%;
@@ -376,6 +392,9 @@
   }
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -683,11 +702,20 @@
   .pt-3 {
     padding-top: calc(var(--spacing) * 3);
   }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
   .pr-0\.5 {
     padding-right: calc(var(--spacing) * 0.5);
   }
   .pb-14 {
     padding-bottom: calc(var(--spacing) * 14);
+  }
+  .pb-20 {
+    padding-bottom: calc(var(--spacing) * 20);
+  }
+  .text-center {
+    text-align: center;
   }
   .text-left {
     text-align: left;
@@ -810,6 +838,9 @@
   .uppercase {
     text-transform: uppercase;
   }
+  .underline {
+    text-decoration-line: underline;
+  }
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -834,6 +865,10 @@
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-950) 70%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
+  .grayscale {
+    --tw-grayscale: grayscale(100%);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
@@ -852,6 +887,10 @@
   .duration-200 {
     --tw-duration: 200ms;
     transition-duration: 200ms;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
   }
   .select-all {
     -webkit-user-select: all;
@@ -1051,6 +1090,59 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-backdrop-blur {
   syntax: "*";
   inherits: false;
@@ -1091,6 +1183,10 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1121,6 +1217,19 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
       --tw-backdrop-blur: initial;
       --tw-backdrop-brightness: initial;
       --tw-backdrop-contrast: initial;
@@ -1131,6 +1240,7 @@
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-ease: initial;
     }
   }
 }
@@ -1176,6 +1286,19 @@ body{transition:background-color .25s,color .25s}
 #st-size{width:100%;accent-color:var(--color-indigo-500)}
 .st-btn{width:100%;padding:12px;border-radius:12px;font-weight:700;font-size:13px;background:var(--color-slate-800);color:var(--color-slate-200);border:1px solid var(--color-slate-700)}
 .st-top{display:flex;justify-content:space-between;align-items:center}
+#splash{position:fixed;inset:0;z-index:100;background:var(--color-slate-950);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .sp-logo{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--color-indigo-500),var(--color-indigo-400));color:#fff;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(99,102,241,.45);animation:spin .9s ease-out}
+#splash h1{margin-top:14px;font-size:1.15rem;font-weight:800;color:var(--color-slate-100)}
+#splash p{font-size:.8rem;color:var(--color-slate-400)}
+#splash small{position:absolute;bottom:34px;font-size:.75rem;color:var(--color-slate-400)}
+@keyframes spin{from{transform:scale(.5) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.st-tabs{display:flex;gap:6px;margin-top:12px}
+.st-tab{flex:1;padding:9px 4px;border-radius:10px;font-size:12px;font-weight:700;background:var(--color-slate-950);color:var(--color-slate-400);border:1px solid var(--color-slate-700)}
+.st-tab.on{background:var(--color-indigo-600);color:#fff;border-color:transparent}
+.st-in{width:100%;padding:12px;border-radius:12px;background:var(--color-slate-950);color:var(--color-slate-100);border:1px solid var(--color-slate-700);font-size:13px}
+.st-note{font-size:11px;color:var(--color-slate-400);margin:8px 2px 12px;line-height:1.5}
+.st-pane{display:none}
 </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen pb-14 select-none">
@@ -1444,6 +1567,19 @@ body{transition:background-color .25s,color .25s}
                 </button>
             </div>
 
+            <div class="grid grid-cols-6 gap-1.5" id="shift-row">
+                <button type="button" onclick="shiftTime(-5)" class="py-2.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">−5</button>
+                <button type="button" onclick="shiftTime(-1)" class="py-2.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">−1</button>
+                <button type="button" onclick="shiftTime(1)" class="py-2.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">+1</button>
+                <button type="button" onclick="shiftTime(5)" class="py-2.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">+5</button>
+                <button type="button" onclick="shiftTime(10)" class="py-2.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">+10</button>
+                <button type="button" onclick="shiftTime(30)" class="py-2.5 rounded-xl text-[11px] font-bold bg-slate-950 active:bg-indigo-600 text-slate-200 border border-slate-800">+30</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400 shrink-0">Через</span>
+                <input type="number" id="customMin" inputmode="numeric" placeholder="хв" class="w-20 bg-slate-950 border border-slate-700/80 focus:border-indigo-500 focus:outline-none rounded-xl px-2.5 py-2.5 text-xs font-mono font-bold text-amber-300">
+                <button type="button" onclick="customShift()" class="flex-1 py-2.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white">Поставити час від зараз</button>
+            </div>
             <!-- Попередній перегляд заявки -->
             <pre id="discord-preview"
                 class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs sm:text-sm text-slate-100 leading-relaxed select-all whitespace-pre-wrap"></pre>
@@ -2316,65 +2452,115 @@ body{transition:background-color .25s,color .25s}
                 .replace(/\n/g, '\\n');
         }
     </script>
-
-<button id="st-fab" type="button" onclick="stOpen(true)" aria-label="Налаштування">⚙️</button>
+<footer id="wm" class="text-center text-[11px] text-slate-400 px-3 pt-4 pb-20">Designed by <b class="text-indigo-400" id="wm-a"></b> · Discord: <b class="text-indigo-400">psyhhokid</b></footer>
+<div id="splash"><div class="sp-logo">ІМ</div><h1>Тулка Івент-Менеджера</h1><p>Verba Online</p><small id="sp-a"></small></div>
+<button id="st-fab" type="button" onclick="stOpen(true)" aria-label="Меню">☰</button>
 <div id="st-back" onclick="if(event.target===this)stOpen(false)">
  <div id="st-sheet">
-  <div class="st-top"><h3>⚙️ Налаштування вигляду</h3><button type="button" onclick="stOpen(false)" style="font-size:22px;padding:4px 10px;color:var(--color-slate-400)">✕</button></div>
-  <div class="st-lbl">Тема</div><div class="st-themes" id="st-themes"></div>
-  <div class="st-lbl">Шрифт</div><div class="st-fonts" id="st-fonts"></div>
-  <div class="st-lbl">Розмір тексту: <span id="st-size-v">100%</span></div>
-  <input type="range" id="st-size" min="85" max="125" step="5" value="100" oninput="stSize(this.value)">
-  <div class="st-lbl">Функції</div>
-  <div class="st-row"><span>Вібрація при копіюванні<small>Короткий відгук при кожному копіюванні</small></span><button type="button" class="st-sw" id="sw-vib" onclick="stToggle('vib')"></button></div>
-  <div class="st-row"><span>Не вимикати екран<small>Екран не гасне, поки відкрито додаток</small></span><button type="button" class="st-sw" id="sw-awake" onclick="stToggle('awake')"></button></div>
-  <button type="button" class="st-btn" onclick="stReset()">Скинути вигляд до стандартного</button>
+  <div class="st-top"><h3>Меню</h3><button type="button" onclick="stOpen(false)" style="font-size:22px;padding:4px 10px;color:var(--color-slate-400)">✕</button></div>
+  <div class="st-tabs" id="st-tabs"></div>
+  <div id="p-look" class="st-pane">
+   <div class="st-lbl">Тема</div><div class="st-themes" id="st-themes"></div>
+   <div class="st-lbl">Шрифт</div><div class="st-fonts" id="st-fonts"></div>
+   <div class="st-lbl">Розмір тексту: <span id="st-size-v">100%</span></div>
+   <input type="range" id="st-size" min="85" max="125" step="5" value="100" oninput="stSize(this.value)">
+   <div class="st-lbl">Функції</div>
+   <div class="st-row"><span>Вібрація при копіюванні<small>Короткий відгук</small></span><button type="button" class="st-sw" id="sw-vib" onclick="stToggle('vib')"></button></div>
+   <div class="st-row"><span>Не вимикати екран<small>Екран не гасне</small></span><button type="button" class="st-sw" id="sw-awake" onclick="stToggle('awake')"></button></div>
+   <div class="st-row"><span>Заставка при запуску<small>Логотип на 1 секунду</small></span><button type="button" class="st-sw" id="sw-splash" onclick="stToggle('splash')"></button></div>
+   <button type="button" class="st-btn" onclick="stReset()">Скинути вигляд</button>
+  </div>
+  <div id="p-log" class="st-pane"><div class="st-lbl" id="lg-h"></div><div id="lg-l"></div>
+   <button type="button" class="st-btn" onclick="lgCopy()">Копіювати звіт за день</button>
+   <button type="button" class="st-btn" style="margin-top:8px" id="lg-clr" onclick="lgClear()">Очистити журнал</button>
+  </div>
+  <div id="p-about" class="st-pane"><div class="st-lbl">Про програму</div>
+   <div class="st-row"><span>Тулка Івент-Менеджера<small>Версія 2.0 · Verba Online</small></span></div>
+   <div class="st-row"><span>Designed by<small id="ab-a"></small></span></div>
+   <div class="st-row"><span>Discord<small>psyhhokid</small></span></div>
+   <p class="st-note">Працює офлайн. Усі налаштування й журнал зберігаються лише на вашому пристрої.</p>
+  </div>
  </div>
 </div>
 <script>
 (function(){
+ var AUTHOR='Cain_Clain';
  var THEMES=[['night','Нічна','#0f172a,#6366f1'],['amoled','AMOLED','#000,#4f46e5'],['ocean','Океан','#082131,#06b6d4'],['forest','Ліс','#0d2016,#84cc16'],['sunset','Захід','#271319,#f97316'],['violet','Фіолет','#190f2e,#a855f7'],['light','Світла','#fff,#6366f1']];
  var BARS={night:'#020617',amoled:'#000000',ocean:'#04141f',forest:'#07140d',sunset:'#1a0d12',violet:'#100a1f',light:'#eef2f7'};
- var FONTS=[['sys','Системний',"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',Arial,sans-serif","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"],
-  ['serif','З засічками',"Georgia,'Noto Serif','Times New Roman',serif","ui-monospace,Menlo,Consolas,monospace"],
-  ['round','Круглий',"ui-rounded,'Nunito','Varela Round','Segoe UI',Roboto,sans-serif","ui-monospace,Menlo,Consolas,monospace"],
-  ['mono','Моно',"ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace","ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"],
-  ['cond','Компактний',"'Roboto Condensed','Arial Narrow','Noto Sans',Arial,sans-serif","ui-monospace,Menlo,Consolas,monospace"],
-  ['hand','Рукописний',"'Segoe Print','Comic Sans MS','Chalkboard SE','Comic Neue',cursive","ui-monospace,Menlo,Consolas,monospace"]];
- var K='em_ui_v1',S={theme:'night',font:'sys',size:100,vib:true,awake:false},lock=null;
+ var FONTS=[['sys','Системний',"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',Arial,sans-serif"],['serif','З засічками',"Georgia,'Noto Serif','Times New Roman',serif"],['round','Круглий',"ui-rounded,'Nunito','Varela Round','Segoe UI',Roboto,sans-serif"],['mono','Моно',"ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace"],['cond','Компактний',"'Roboto Condensed','Arial Narrow','Noto Sans',Arial,sans-serif"],['hand','Рукописний',"'Segoe Print','Comic Sans MS','Chalkboard SE','Comic Neue',cursive"]];
+ var TABS=[['look','Вигляд'],['log','Журнал'],['about','Про']];
+ var K='em_ui_v1',LK='em_log_v1',S={theme:'night',font:'sys',size:100,vib:true,awake:false,splash:true,tab:'look'},lock=null,clr=0;
+ function $(i){return document.getElementById(i)}
  try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
  function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+ function getLog(){try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return[]}}
+ function setLog(a){try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}}
+ function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+ function hm(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+ function toast(m){if(window.showToast)window.showToast(m)}
  function apply(){
   var r=document.documentElement;r.setAttribute('data-theme',S.theme);
   var f=FONTS.filter(function(x){return x[0]===S.font})[0]||FONTS[0];
-  r.style.setProperty('--font-sans',f[2]);r.style.setProperty('--font-mono',f[3]);
+  r.style.setProperty('--font-sans',f[2]);r.style.setProperty('--font-mono',S.font==='sys'?"ui-monospace,SFMono-Regular,Menlo,Consolas,monospace":f[2]);
   r.style.fontSize=S.size+'%';
   var m=document.querySelector('meta[name=theme-color]');if(m)m.content=BARS[S.theme]||'#020617';
   try{if(window.AndroidUI&&AndroidUI.setBars)AndroidUI.setBars(BARS[S.theme]||'#020617',S.theme==='light')}catch(e){}
  }
  function build(){
-  document.getElementById('st-themes').innerHTML=THEMES.map(function(t){var c=t[2].split(',');return '<button type="button" class="st-th'+(S.theme===t[0]?' on':'')+'" onclick="stTheme(\''+t[0]+'\')"><i style="background:linear-gradient(135deg,'+c[0]+' 55%,'+c[1]+' 55%);border:1px solid rgba(128,128,128,.4)"></i>'+t[1]+'</button>'}).join('');
-  document.getElementById('st-fonts').innerHTML=FONTS.map(function(f){return '<button type="button" class="st-fn'+(S.font===f[0]?' on':'')+'" style="font-family:'+f[2]+'" onclick="stFont(\''+f[0]+'\')">'+f[1]+'</button>'}).join('');
-  document.getElementById('st-size').value=S.size;document.getElementById('st-size-v').textContent=S.size+'%';
-  document.getElementById('sw-vib').className='st-sw'+(S.vib?' on':'');
-  document.getElementById('sw-awake').className='st-sw'+(S.awake?' on':'');
+  $('st-tabs').innerHTML=TABS.map(function(t){return '<button type="button" class="st-tab'+(S.tab===t[0]?' on':'')+'" onclick="stTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+  TABS.forEach(function(t){$('p-'+t[0]).style.display=S.tab===t[0]?'block':'none'});
+  $('st-themes').innerHTML=THEMES.map(function(t){var c=t[2].split(',');return '<button type="button" class="st-th'+(S.theme===t[0]?' on':'')+'" onclick="stTheme(\''+t[0]+'\')"><i style="background:linear-gradient(135deg,'+c[0]+' 55%,'+c[1]+' 55%);border:1px solid rgba(128,128,128,.4)"></i>'+t[1]+'</button>'}).join('');
+  $('st-fonts').innerHTML=FONTS.map(function(f){return '<button type="button" class="st-fn'+(S.font===f[0]?' on':'')+'" style="font-family:'+f[2]+'" onclick="stFont(\''+f[0]+'\')">'+f[1]+'</button>'}).join('');
+  $('st-size').value=S.size;$('st-size-v').textContent=S.size+'%';
+  ['vib','awake','splash'].forEach(function(k){$('sw-'+k).className='st-sw'+(S[k]?' on':'')});
+  var L=getLog().filter(function(e){return e.d===today()});
+  $('lg-h').textContent='Сьогодні проведено МП: '+L.length;
+  $('lg-l').innerHTML=L.length?L.map(function(e,i){return '<div class="st-row"><span>'+(i+1)+'. '+esc(e.ev)+'<small>'+hm(e.t)+' · приз '+esc(e.pz)+'</small></span></div>'}).join(''):'<p class="st-note">Поки порожньо. Записи з’являються, коли натискаєш «Копіювати + МП».</p>';
+  $('lg-clr').textContent='Очистити журнал';clr=0;
  }
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  async function wake(){
-  try{
-   if(S.awake&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',function(){lock=null})}
-   else if(!S.awake&&lock){await lock.release();lock=null}
-  }catch(e){}
+  try{if(S.awake&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',function(){lock=null})}else if(!S.awake&&lock){await lock.release();lock=null}}catch(e){}
   try{if(window.AndroidUI&&AndroidUI.keepAwake)AndroidUI.keepAwake(!!S.awake)}catch(e){}
  }
- window.stOpen=function(o){document.getElementById('st-back').classList.toggle('open',o);if(o)build()};
+ function preview(){return $('discord-preview').textContent}
+ window.stOpen=function(o){$('st-back').classList.toggle('open',o);if(o)build()};
+ window.stTab=function(t){S.tab=t;save();build()};
  window.stTheme=function(t){S.theme=t;save();apply();build()};
  window.stFont=function(f){S.font=f;save();apply();build()};
- window.stSize=function(v){S.size=+v;save();apply();document.getElementById('st-size-v').textContent=v+'%'};
+ window.stSize=function(v){S.size=+v;save();apply();$('st-size-v').textContent=v+'%'};
  window.stToggle=function(k){S[k]=!S[k];save();build();if(k==='awake')wake();if(k==='vib'&&S.vib&&navigator.vibrate)navigator.vibrate(30)};
- window.stReset=function(){S={theme:'night',font:'sys',size:100,vib:true,awake:false};save();apply();build();wake()};
+ window.stReset=function(){S.theme='night';S.font='sys';S.size=100;S.vib=true;S.awake=false;S.splash=true;save();apply();build();wake()};
+ window.lgCopy=function(){
+  var L=getLog().filter(function(e){return e.d===today()});
+  if(!L.length){toast('Журнал порожній');return}
+  var t='Звіт за '+today().split('-').reverse().join('.')+' ('+L.length+' МП)\n'+L.map(function(e,i){return (i+1)+'. '+e.ev+' | '+e.pz+' | '+hm(e.t)}).join('\n');
+  if(window.copyText)window.copyText(t,'Звіт за день скопійовано!')
+ };
+ window.lgClear=function(){if(!clr){clr=1;$('lg-clr').textContent='Точно очистити? Натисни ще раз';return}setLog([]);build();toast('Журнал очищено')};
+ var oc=window.copyDiscordForm;
+ window.copyDiscordForm=function(c){
+  if(oc)oc(c);
+  if(c){var e={d:today(),t:Date.now(),ev:$('discordEventName').value.trim()||'МП',pz:$('discordPrizeText').value.trim()||'-',sent:false};
+   var L=getLog();L.push(e);setLog(L.slice(-200))}
+ };
+ window.shiftTime=function(m,fromNow){
+  var d=new Date();
+  if(!fromNow){var dp=$('discordDateText').value.trim().split('.'),tp=$('discordTimeText').value.trim().split(':');
+   if(dp.length===3&&tp.length>=2&&!isNaN(+dp[0]+ +dp[1]+ +dp[2]+ +tp[0]+ +tp[1])){d=new Date(+dp[2],+dp[1]-1,+dp[0],+tp[0],+tp[1])}}
+  d=new Date(d.getTime()+m*60000);
+  $('discordDateText').value=d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
+  $('discordTimeText').value=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  if(window.renderDiscordPreview)window.renderDiscordPreview();
+  toast('Час: '+$('discordTimeText').value);
+ };
+ window.customShift=function(){var v=parseInt($('customMin').value,10);if(isNaN(v)){toast('Введи хвилини');return}window.shiftTime(v,true)};
  document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
  var orig=window.showToast;
  window.showToast=function(m){if(orig)orig(m);if(S.vib&&navigator.vibrate)try{navigator.vibrate(22)}catch(e){}};
+ $('wm-a').textContent=AUTHOR;$('sp-a').textContent='Designed by '+AUTHOR;$('ab-a').textContent=AUTHOR;
+ var sp=$('splash');
+ if(S.splash){setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},400)},1100)}else sp.remove();
  apply();wake();
 })();
 </script>
